@@ -1,0 +1,166 @@
+{
+ "primary_metric": "accuracy",
+ "direction": "max",
+ "metric_labels": {
+  "accuracy": "exactitude",
+  "macro_f1": "macro-F1",
+  "expected_calibration_error": "ECE (après température)",
+  "expected_calibration_error_uncalibrated": "ECE (brute)",
+  "negative_log_likelihood": "log-loss de la confiance",
+  "invalid_output_rate": "taux de réponses invalides",
+  "decision_latency_ms_p50": "latence p50 (ms)",
+  "decision_latency_ms_p95": "latence p95 (ms)",
+  "throughput_decisions_per_s": "débit (décisions/s)"
+ },
+ "dataset": {
+  "name": "DeepPavlov/banking77_fr",
+  "config": "default",
+  "split": "test",
+  "n_examples": 100
+ },
+ "approaches": [
+  {
+   "name": "Base sans entraînement (zéro-shot)",
+   "role": "reference",
+   "metrics": {
+    "accuracy": 0.0,
+    "macro_f1": 0.0,
+    "expected_calibration_error": 0.03521615915000439,
+    "negative_log_likelihood": 0.03587450569718444,
+    "expected_calibration_error_uncalibrated": 0.3201877499371767,
+    "invalid_output_rate": 1.0,
+    "decision_latency_ms_p50": 2130.56,
+    "decision_latency_ms_p95": 2307.61,
+    "throughput_decisions_per_s": 0.9489670514659683
+   },
+   "ci95": {
+    "accuracy": [
+     0.0,
+     0.0
+    ],
+    "macro_f1": [
+     0.0,
+     0.0
+    ],
+    "expected_calibration_error": [
+     0.033960722964257,
+     0.036501860078424216
+    ],
+    "negative_log_likelihood": [
+     0.034568471651316955,
+     0.037214657276063025
+    ]
+   },
+   "latency_ms": {
+    "p50": 2130.56,
+    "p95": 2307.61
+   },
+   "notes": "100 exemples de test ; température 5.00 ajustée sur 24 exemples ; entraînement : aucun ; exécution : {'modèle': 'Qwen/Qwen3-0.6B', 'attention': 'sdpa', 'poids': 'torch.float32', 'autocast float16': False, 'matériel': 'cpu', 'transformers': '5.27.1', 'peft': '0.22.0', 'torch': '2.16.0+cpu'}"
+  },
+  {
+   "name": "LLM génératif fine-tuné (LoRA)",
+   "role": "reference",
+   "metrics": {
+    "accuracy": 0.64,
+    "macro_f1": 0.5585034013605441,
+    "expected_calibration_error": 0.055971229225397115,
+    "negative_log_likelihood": 0.45503359453389153,
+    "expected_calibration_error_uncalibrated": 0.08083348482847216,
+    "invalid_output_rate": 0.02,
+    "decision_latency_ms_p50": 937.94,
+    "decision_latency_ms_p95": 1226.45,
+    "throughput_decisions_per_s": 1.3966084920380428
+   },
+   "ci95": {
+    "accuracy": [
+     0.54,
+     0.73
+    ],
+    "macro_f1": [
+     0.5005952380952381,
+     0.6707282913165266
+    ],
+    "expected_calibration_error": [
+     0.06963681444525718,
+     0.16425854384899138
+    ],
+    "negative_log_likelihood": [
+     0.3821375836509315,
+     0.5258740352109278
+    ]
+   },
+   "latency_ms": {
+    "p50": 937.94,
+    "p95": 1226.45
+   },
+   "notes": "100 exemples de test ; température 1.09 ajustée sur 24 exemples ; entraînement : {'optimizer_steps': 8, 'examples_seen': 32, 'first_loss': 2.9299, 'last_loss': 0.9594, 'seconds': 54.8} ; exécution : {'modèle': 'Qwen/Qwen3-0.6B', 'attention': 'sdpa', 'poids': 'torch.float32', 'autocast float16': False, 'matériel': 'cpu', 'transformers': '5.27.1', 'peft': '0.22.0', 'torch': '2.16.0+cpu'}"
+  },
+  {
+   "name": "Tête de décision linéaire (style Jev)",
+   "role": "new",
+   "metrics": {
+    "accuracy": 0.64,
+    "macro_f1": 0.5891774891774891,
+    "expected_calibration_error": 0.1071184964478016,
+    "negative_log_likelihood": 0.5517068577635507,
+    "expected_calibration_error_uncalibrated": 0.11929929941892627,
+    "invalid_output_rate": null,
+    "decision_latency_ms_p50": 547.64,
+    "decision_latency_ms_p95": 665.19,
+    "throughput_decisions_per_s": 1.9105394418293444
+   },
+   "ci95": {
+    "accuracy": [
+     0.54,
+     0.74
+    ],
+    "macro_f1": [
+     0.5166666666666667,
+     0.691134199134199
+    ],
+    "expected_calibration_error": [
+     0.07768331915140157,
+     0.20770237475633624
+    ],
+    "negative_log_likelihood": [
+     0.4862759008050357,
+     0.6161765564939788
+    ]
+   },
+   "latency_ms": {
+    "p50": 547.64,
+    "p95": 665.19
+   },
+   "notes": "100 exemples de test ; température 1.56 ajustée sur 24 exemples ; entraînement : {'optimizer_steps': 8, 'examples_seen': 32, 'first_loss': 0.2741, 'last_loss': 1.7031, 'seconds': 42.2} ; exécution : {'modèle': 'Qwen/Qwen3-0.6B', 'attention': 'sdpa', 'poids': 'torch.float32', 'autocast float16': False, 'matériel': 'cpu', 'transformers': '5.27.1', 'peft': '0.22.0', 'torch': '2.16.0+cpu', 'tête': 'linéaire sans biais 1024 -> 10'}"
+  }
+ ],
+ "phase": "public",
+ "scale": "reduced",
+ "seed": 42,
+ "date": "2026-12-18T02:52:05+00:00",
+ "environment": {
+  "python": "3.12.16",
+  "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "ram_gb": 15.6,
+  "device": "cpu",
+  "gpu": null,
+  "scale": "reduced",
+  "versions": {
+   "torch": "2.16.0+cpu",
+   "transformers": "5.27.1",
+   "datasets": "5.2.0",
+   "sentence-transformers": "6.3.0",
+   "scikit-learn": "1.10.0",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "openai": "3.72.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
